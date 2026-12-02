@@ -99,6 +99,15 @@ a{color:inherit}
 .ventana .wa-caja strong{color:var(--ink)}
 .ventana .wa-btn{font-weight:700;text-decoration:none;padding:.65rem 1.2rem;border-radius:999px;background:var(--ink);color:var(--paper)}
 .ventana .wa-btn:hover{background:var(--e4);color:#1D1349}
+/* Selector "¿Qué guía necesita tu estudiante?" */
+.ventana-guias{width:min(32rem,calc(100% - 2rem))}
+.guias-grupo{margin-top:.9rem;padding:.85rem 1rem;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.guias-grupo p{margin:0 0 .55rem;font-weight:700}
+.guias-opc{display:flex;flex-wrap:wrap;gap:.5rem}
+.guias-opc a{font-weight:700;font-size:.92rem;text-decoration:none;padding:.5rem 1rem;border-radius:999px;background:var(--ink);color:var(--paper)}
+.guias-opc a:hover{background:var(--c);color:#1D1349}
+.guias-nota{margin:1rem 0 .4rem !important;font-size:.88rem;color:var(--ink-soft)}
+.guias-carpeta{font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:4px}
 .quick a.alerta{background:var(--alert-bg);color:var(--alert)}
 .quick a.alerta .ico{background:var(--alert);color:#FAF4EC}
 @media (max-width:760px){
@@ -473,6 +482,16 @@ body.vista-tuto .quick, body.vista-tuto .como, body.vista-tuto .bienvenida{displ
     <div class="wa-caja"><p><strong id="quiz-importante"></strong></p></div>
   </dialog>
 
+<dialog class="ventana ventana-guias" id="ventana-guias" aria-labelledby="guias-titulo" style="--c:var(--e2)">
+    <button type="button" class="cerrar" aria-label="Cerrar">✕</button>
+    <span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M9 8h7M9 11.5h5"/></svg></span>
+    <h2 id="guias-titulo"></h2>
+    <p id="guias-intro"></p>
+    <div id="guias-grupos"></div>
+    <p class="guias-nota" id="guias-nota"></p>
+    <a class="guias-carpeta" id="guias-carpeta" href="#">Ver la carpeta con todas las guías</a>
+  </dialog>
+
 <main class="wrap">
   <section class="seccion" id="avisos" aria-labelledby="t-avisos" hidden>
     <div class="avisos">
@@ -662,6 +681,26 @@ const CONFIG = {
      El botón de arriba abre una ventanita con estas indicaciones. La liga del
      grupo NUNCA va aquí (el sitio es público): se da al terminar el quiz.
      "correoTexto" es el mensaje que ya va escrito cuando el mentor nos escribe. */
+  /* GUÍAS DE REGISTRO PARA ESTUDIANTES (oficiales de Technovation, en la carpeta de Drive)
+     Cualquier liga a "#guias-estudiantes" abre esta ventanita. */
+  guiasEstudiantes: {
+    titulo: "¿Qué guía necesita tu estudiante?",
+    intro: "Guías oficiales de Technovation para registrarse en la plataforma 2027 y enviar el permiso de papás. Elige según su caso.",
+    nota: "Donde las guías dicen “líder de programa”, se refieren a tu líder de club.",
+    grupos: [
+      { pregunta: "¿Ya participó antes en Technovation?", opciones: [
+        { texto: "Sí, ya tiene cuenta", liga: "https://docs.google.com/presentation/d/1yXWZl8OAK0e56R8UJ0F8wpIvU6RSkTd5dFbIH9qJ0I0/edit?usp=sharing" } ] },
+      { pregunta: "¿Es nueva y tiene código de registro?", opciones: [
+        { texto: "13 años o más", liga: "https://docs.google.com/presentation/d/1cyo8qK1EPaFOUuCmW5AeC5Z_JbsaqC0Y48_4IB8vbIg/edit?usp=sharing" },
+        { texto: "12 años o menos", liga: "https://docs.google.com/presentation/d/1pXqro_oKqWaT4sOpQN5EGJTr_SbMqyPrYHkOCWPXqj4/edit?usp=sharing" } ] },
+      { pregunta: "¿Es nueva y se registra por su cuenta?", opciones: [
+        { texto: "13 años o más", liga: "https://docs.google.com/presentation/d/1su242l6z0n2-Serd00oE1uUJVuzr9NByeWViHn0_F5A/edit?usp=sharing" },
+        { texto: "12 años o menos", liga: "https://docs.google.com/presentation/d/1McRruVLj5a28vA36mu8FLNQT-7HoyDmW41cN2DMHub4/edit?usp=sharing" } ] }
+    ],
+    aviso12: "Si tiene 12 años o menos, la registra su mamá, papá o tutor.",
+    carpeta: "https://drive.google.com/drive/folders/1Bivw9ucIb97p6ID_ltNRIlod2NvNf_dQ?usp=sharing"
+  },
+
   whatsapp: {
     texto: "Te damos la liga del grupo cuando terminas el quiz de evaluación de la capacitación: aparece en el mensaje de confirmación.",
     sinLiga: "¿Ya hiciste tu quiz y no tienes la liga? Mándanos un correo y te la compartimos.",
@@ -692,8 +731,10 @@ const CONFIG = {
     { id: "vincularte", titulo: "Cómo vincularte con un equipo", desc: "Mentoralia te asigna a un equipo ya formado, en dupla con otro mentor.", etapa: "vinculacion", tipo: "Guía", palabras: "asignacion equipo dupla vinculacion", liga: "#" },
     // Opcional: no se muestra en ningún lado mientras su liga sea "#"
     { id: "aceptar-vinculacion", titulo: "Cómo aceptar tu vinculación con el equipo en la plataforma", desc: "Paso a paso para aceptar la invitación de tu equipo en la plataforma global.", etapa: "vinculacion", tipo: "Video", tutorial: "plataforma", ocultarSinLiga: true, palabras: "aceptar vinculacion invitacion equipo plataforma tutorial", liga: "#" },
-    { id: "perfil", titulo: "Cómo ayudar a tus estudiantes a completar su perfil", desc: "Lo que cada estudiante necesita tener listo en la plataforma.", etapa: "vinculacion", tipo: "Video", tutorial: "plataforma", palabras: "perfil registro estudiantes ninas tutorial", liga: "#" },
-    { id: "consent", titulo: "Cómo funciona el permiso de papás en la plataforma", desc: "Paso a paso del permiso de papás en la plataforma y cómo acompañar a las familias.", etapa: "vinculacion", tipo: "Guía", tutorial: "plataforma", palabras: "permiso papas padres consentimiento parental consent firma familias tutorial papás no responden familia no firma no dan permiso problema con la familia", liga: "https://docs.google.com/document/d/1l3p_nU0i9nseL5MA25hBMhV_ioy6lsoGyP-a9L51ZXk/edit?usp=sharing" },
+    // "#guias-estudiantes" abre la ventanita "¿Qué guía necesita tu estudiante?" (CONFIG.guiasEstudiantes)
+    { id: "perfil", titulo: "Cómo ayudar a tus estudiantes a registrarse en la plataforma", desc: "Guías oficiales de Technovation según la edad y el tipo de registro de cada estudiante, incluido el permiso de papás.", etapa: "vinculacion", tipo: "Guía", tutorial: "plataforma", palabras: "perfil registro registrar estudiantes ninas tutorial cuenta codigo de registro 12 años 13 años regresan nueva ingreso guias technovation", liga: "#guias-estudiantes" },
+    { id: "consent", titulo: "Cómo funciona el permiso de papás en la plataforma", desc: "Cada guía de registro de Technovation explica cómo se envía y se firma el permiso de papás, incluso si la familia no tiene correo.", etapa: "vinculacion", tipo: "Guía", tutorial: "plataforma", palabras: "permiso papas padres consentimiento parental consent firma familias tutorial papás no responden familia no firma no dan permiso problema con la familia sin correo papel", liga: "#guias-estudiantes" },
+    { id: "guia-equipo", titulo: "Guía para estudiantes: crear un equipo y enviar el proyecto", desc: "Guía oficial de Technovation: cómo crear un equipo o unirse a uno, y cómo enviar el proyecto antes del 5 de mayo.", etapa: "vinculacion", tambienEn: ["entregas"], tipo: "Guía", palabras: "equipo crear equipo unirse a un equipo enviar proyecto entrega subir submission guia technovation estudiantes", liga: "https://docs.google.com/presentation/d/1awzbsVyA11LvJFJHsoW1isWeNyzakMHdaaac76NczgE/edit?usp=sharing" },
     { id: "primera-reunion", titulo: "Guía de primera reunión con tu equipo", desc: "Qué hacer y qué decir en el primer encuentro.", etapa: "vinculacion", tipo: "Guía", palabras: "primera sesion inicio conocer", liga: "#" },
 
     { id: "curr-estudiantes", titulo: "Currículum para estudiantes", desc: "El contenido que tu equipo va a trabajar, unidad por unidad.", etapa: "aprendizaje", tipo: "Documento", palabras: "curriculum ninas contenido unidades curriculo", liga: "https://technovationchallenge.org/technovation-curriculum/" },
@@ -1098,7 +1139,7 @@ const CONFIG = {
       recursos = (e.extra || []).map(id => R[id]).filter(Boolean);
       if (recursos.length) h += `<h4>Recursos de consulta</h4><ul class="rlista">${recursos.map(r => tarjeta(r)).join("")}</ul>`;
     } else {
-      recursos = CONFIG.recursos.filter(r => r.etapa === e.id);
+      recursos = CONFIG.recursos.filter(r => r.etapa === e.id || (r.tambienEn && r.tambienEn.includes(e.id)));
       h += `<h4>${est==="proxima" ? "Esta etapa todavía no abre, pero aquí va un adelanto 👀" : "Recursos de esta etapa"}</h4>
         <ul class="rlista">${recursos.map(r => tarjeta(r)).join("")}</ul>`;
     }
@@ -1291,6 +1332,20 @@ const CONFIG = {
     if (ev.target.closest('a[href="#whatsapp"]')){ ev.preventDefault(); abrirWA(); }
   });
   if (location.hash === "#whatsapp") abrirWA();
+
+  // Guías de registro para estudiantes: cualquier liga a #guias-estudiantes abre el selector
+  const ge = CONFIG.guiasEstudiantes, ventanaGuias = document.getElementById("ventana-guias");
+  document.getElementById("guias-titulo").textContent = ge.titulo;
+  document.getElementById("guias-intro").textContent = ge.intro;
+  document.getElementById("guias-nota").textContent = ge.aviso12 + " " + ge.nota;
+  document.getElementById("guias-carpeta").href = ge.carpeta;
+  document.getElementById("guias-grupos").innerHTML = ge.grupos.map(g => `<div class="guias-grupo"><p>${esc(g.pregunta)}</p>
+    <div class="guias-opc">${g.opciones.map(o => `<a href="${esc(o.liga)}">${esc(o.texto)}</a>`).join("")}</div></div>`).join("");
+  ventanaGuias.querySelector(".cerrar").addEventListener("click", () => ventanaGuias.close());
+  ventanaGuias.addEventListener("click", ev => { if (ev.target === ventanaGuias) ventanaGuias.close(); });
+  document.addEventListener("click", ev => {
+    if (ev.target.closest('a[href="#guias-estudiantes"]')){ ev.preventDefault(); if (!ventanaGuias.open) ventanaGuias.showModal(); }
+  });
 
   // Quiz de evaluación: mientras no tenga liga, el botón abre una ventanita con el anuncio
   const qa = CONFIG.quizAviso, ventanaQuiz = document.getElementById("ventana-quiz");
