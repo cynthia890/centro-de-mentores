@@ -61,7 +61,7 @@ Logos, banner, título y bienvenida, accesos rápidos, Avisos, ¿Dónde estoy en
 ## Pendientes
 
 - Llenar las ligas de los recursos (hoy casi todas están en `"#"`).
-- Fechas de etapas (nov 2026): Camino de aprendizaje "Febrero a mayo", Entregas "Hasta el 5 de mayo", Celebración "Mayo (según tu región)"; Entrada, Vinculación y Competencia dicen "Fechas por confirmar". Timeline oficial de referencia: registro de equipos 11 mar, registro de mentores 22 mar, inicio recomendado 10 feb, entrega 5 may, 1ª ronda 11 may–7 jun, semifinalistas 14 jun, 2ª ronda 15–28 jun, anuncio virtual de finalistas y ganadoras regionales 2 jul, World Summit 2027 por confirmar.
+- Fechas de etapas (dic 2026, confirmadas por Cynn): Entrada "Noviembre a febrero", Planeando y vinculación "Enero y febrero", Camino de aprendizaje "Febrero a mayo", Entregas "Hasta el 5 de mayo", Competencia "Mayo y junio", Celebración "Junio y julio" (la fecha exacta depende de la región). Timeline oficial de referencia: registro de equipos 11 mar, registro de mentores 22 mar, inicio recomendado 10 feb, entrega 5 may, 1ª ronda 11 may–7 jun, semifinalistas 14 jun, 2ª ronda 15–28 jun, anuncio virtual de finalistas y ganadoras regionales 2 jul, World Summit 2027 por confirmar.
 - Conectar la hoja de avisos: pegar en `avisosHoja` la liga CSV cuando Cynn la publique.
 - Poner la liga del Classroom de talleres virtuales (`grab-talleres`) y de los videos de Tutoriales.
 - Idea a futuro: que la lista de recursos también se lea desde la Google Sheet, en una pestaña "Recursos".
