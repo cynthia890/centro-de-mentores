@@ -222,6 +222,8 @@ body{overflow-x:clip}
 .ir{font-weight:700;font-size:.9rem;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:4px;color:var(--ink);white-space:nowrap;padding:.1rem .2rem}
 .ir:hover{color:var(--alert)}
 .ir-grupo{display:flex;flex-direction:column;align-items:flex-end;gap:.45rem}
+/* Celular: los pasos con varios botones los muestran debajo del texto */
+@media (max-width:600px){.paso-txt:has(+ .ir-grupo){grid-column:2 / -1}.ir-grupo{grid-column:2 / -1;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:.7rem 1.2rem}}
 .guardado{margin:1.5rem 0 0;font-size:.85rem;color:var(--ink-soft)}
 .cal{margin:.25rem 0 0;border:2px dashed var(--line);border-radius:14px;padding:1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;color:var(--ink-soft)}
 .cal iframe{width:100%;height:28rem;border:0;border-radius:10px}
