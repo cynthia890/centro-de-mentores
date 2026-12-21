@@ -658,7 +658,7 @@ const CONFIG = {
     { fecha: "2026-12-09", tipo: "general", titulo: "¿Ya fuiste mentor? Tenemos guía de registro para ti", texto: "Si regresas de otra temporada, te explicamos paso a paso cómo registrarte para 2027. El registro cierra el 22 de marzo. También la encuentras en el paso 1 de Entrada.", liga: "https://drive.google.com/file/d/19GpL9l-UB7IWnZU94OYkryEvEk9zi2UB/view?usp=sharing", texto_liga: "Ver la guía" },
     { fecha: "2026-12-07", tipo: "fecha", titulo: "Sesión informativa del Club Virtual: 11 de enero, 17:00 h", texto: "Cambió de fecha. Es por Zoom (hora del centro de México): conoce cómo funciona el club antes de registrarte.", liga: "https://us02web.zoom.us/meeting/register/yO8eT7lJSY2LIfWAedxsSg", texto_liga: "Regístrate", hasta: "2027-01-11" },
     { fecha: "2026-11-25", tipo: "general", titulo: "¡Nueva guía de registro para mentores!", texto: "Si es tu primera vez, te explicamos paso a paso cómo registrarte en la plataforma global. El registro cierra el 22 de marzo. También la encuentras en el paso 1 de Entrada.", liga: "https://drive.google.com/file/d/1KNDwACHbAl5a61jFZI6L-h_ygZcj9w2r/view?usp=sharing", texto_liga: "Ver la guía" },
-    { fecha: "2026-11-19", tipo: "general", titulo: "¡Ya está la guía del background check!", texto: "Te explicamos paso a paso cómo completarlo, en video y en PDF. También los encuentras en el paso 4 de Entrada.", liga: "https://youtu.be/ckOI4Z-MYvU", texto_liga: "Ver video tutorial" },
+    { fecha: "2026-11-19", tipo: "general", titulo: "¡Ya está la guía del background check!", texto: "Te explicamos paso a paso cómo completarlo, en video y en PDF. También los encuentras en el paso 3 de Entrada.", liga: "https://youtu.be/ckOI4Z-MYvU", texto_liga: "Ver video tutorial" },
     { fecha: "2026-11-13", tipo: "importante", titulo: "Estamos trabajando en el quiz de evaluación", texto: "Muy pronto lo publicamos. Para que te podamos vincular con un equipo, necesitas aprobarlo con al menos 80%." },
     { fecha: "2026-11-12", tipo: "fecha", titulo: "Abre el registro en la plataforma global", texto: "Ya puedes registrarte como mentor en la plataforma de Technovation y empezar tu etapa de Entrada.", liga: "https://my.technovation.org/", texto_liga: "Ir a la plataforma" },
     { fecha: "2026-11-11", tipo: "general", titulo: "¡Estrenamos Centro de Mentores!", texto: "Todo lo que necesitas para la temporada, ahora en un solo lugar." },
@@ -810,12 +810,12 @@ const CONFIG = {
            no se numeran: salen abajo como "Extra opcional". */
         { texto: "Regístrate como mentor en la plataforma global de Technovation", nota: "El registro en la plataforma cierra el 22 de marzo. Mira el video o sigue la guía según tu caso: si es tu primera vez o si ya fuiste mentor antes.", recurso: "registro-video",
           ligas: [{ texto: "Ir a la plataforma", recurso: "plataforma" }, { texto: "Ver video tutorial", recurso: "registro-video" }, { texto: "Guía: primera vez", recurso: "registro-guia" }, { texto: "Guía: ya fui mentor", recurso: "registro-guia-regreso" }] },
-        { texto: "Completa la capacitación global de Technovation (6 módulos)", nota: "Al terminar, regresa a la plataforma con la liga de la última lección. Si solo cierras la pestaña, queda sin terminar.", recurso: "capacitacion-global" },
         { texto: "Completa tu perfil en la plataforma global", nota: "Si tienes dudas, revisa los tutoriales de la plataforma.", recurso: "plataforma" },
         // La burbuja ⓘ de este paso toma la "info" del recurso "background".
         { texto: "Completa tu background check", obligatorio: true, nota: "Es requisito para mentores en México: sin él no puedes vincularte con un equipo. Es una medida para cuidar la seguridad de las participantes. Toca la ⓘ para saber más.", recurso: "background",
           // "ligas" muestra varios botones en lugar de un solo "Abrir"
           ligas: [{ texto: "Ver video tutorial", recurso: "background" }, { texto: "Guía PDF", recurso: "background-guia" }] },
+        { texto: "Completa la capacitación global de Technovation (6 módulos)", nota: "Al terminar, regresa a la plataforma con la liga de la última lección. Si solo cierras la pestaña, queda sin terminar.", recurso: "capacitacion-global" },
         { texto: "Regístrate a la sesión sincrónica (Zoom) MX", nota: "Sábado 16 de enero de 2027, 9:00 h (hora del centro de México).", recurso: "zoom-registro" },
         { texto: "Asiste a la sesión, o ve la grabación si no pudiste", recurso: "grabacion" },
         { texto: "Contesta el quiz y la evaluación (mínimo 80%)", nota: "Al terminarlo te damos la liga del WhatsApp de mentores. Si ya lo hiciste y no la tienes, pídenosla desde el botón WhatsApp de mentores de arriba. Si acreditas, ¡ya puedes vincularte con un equipo!", recurso: "quiz" },
@@ -869,7 +869,7 @@ const CONFIG = {
   },
 
   preguntas: [
-    { p: "¿Cuáles son los requisitos para ser mentor?", r: "Ser mayor de 18 años y comprometerte a acompañar a tu equipo durante la temporada, dedicándole de 2 a 4 horas a la semana. Además, registrarte como mentor en la plataforma global de Technovation (el registro cierra el 22 de marzo), completar la capacitación global (6 módulos), tu perfil y tu background check (obligatorio) en la plataforma, tomar la capacitación de Mentoralia (en vivo o con la grabación) y acreditar el quiz con mínimo 80%. Con eso ya puedes vincularte con un equipo." },
+    { p: "¿Cuáles son los requisitos para ser mentor?", r: "Ser mayor de 18 años y comprometerte a acompañar a tu equipo durante la temporada, dedicándole de 2 a 4 horas a la semana. Además, registrarte como mentor en la plataforma global de Technovation (el registro cierra el 22 de marzo), completar tu perfil, tu background check (obligatorio) y la capacitación global (6 módulos) en la plataforma, tomar la capacitación de Mentoralia (en vivo o con la grabación) y acreditar el quiz con mínimo 80%. Con eso ya puedes vincularte con un equipo." },
     { p: "¿Puedo ser mentor si no sé programar?", r: "Sí. Tu rol es acompañar al equipo, no programar por él. Para las dudas técnicas están las asesorías de programación." },
     { p: "¿Qué pasa si no pude asistir a la capacitación en vivo?", r: "Ve la grabación y contesta el quiz con mínimo 80%. Con eso acreditas igual que quien asistió en vivo." },
     { p: "¿Con quién veo los temas de mi equipo?", r: "Con tu líder de club: horarios, integrantes, avances o cualquier situación del día a día. Si mentoreas en el Club Virtual, tu líder de club es Mentoralia." },
@@ -924,6 +924,13 @@ const CONFIG = {
     }
     store.set("cm2027:entrada:0", "0");
     store.set("cm2027:migr-registro", "1");
+  }
+  // Una sola vez: en dic 2026 los pasos 2 a 4 tomaron el orden del video de registro
+  // (perfil, background check, capacitación global). Cada palomita se va con su paso.
+  if (store.get("cm2027:migr-orden") !== "1"){
+    const [capacitacion, perfil, background] = [1, 2, 3].map(j => store.get(`cm2027:entrada:${j}`));
+    [perfil, background, capacitacion].forEach((v, i) => store.set(`cm2027:entrada:${i+1}`, v === "1" ? "1" : "0"));
+    store.set("cm2027:migr-orden", "1");
   }
 
   // Accesos rápidos
